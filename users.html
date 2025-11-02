@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clix</title>
+
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Animate.css CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!--  stylesheet -->
+    <!--  start favicon  -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="./images/favicon.ico" />
+
+    <!-- PNG favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+    <!-- Android / Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./images/android-chrome-512x512.png" />
+
+    <!-- Apple iOS icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png" />
+
+    <!-- SVG icon (modern browsers) -->
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
+
+    <!-- Safari pinned tab (macOS) -->
+    <link rel="mask-icon" href="./images/safari-pinned-tab.svg" color="#0a84ff" />
+
+    <!-- Web manifest (for Android PWA) -->
+    <link rel="manifest" href="./images/site.webmanifest" />
+
+    <!-- Windows & general theme colors -->
+    <meta name="msapplication-TileColor" content="#0a84ff" />
+    <meta name="theme-color" content="#0a84ff" />
+
+    <!--  end favicon  -->
+
+</head>
+
+<style>
+    /* ================== CSS VARIABLES ================== */
+    :root {
+        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.2);
+        --transition-smooth: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        --bg-light: #ffffff;
+        --text-light: #1a202c;
+        --bg-dark: #0f0f0f;
+        --text-dark: #e2e8f0;
+        --card-light: #f7fafc;
+        --card-dark: #1a1a1a;
+        --border-light: #e2e8f0;
+        --border-dark: #2d3748;
+    }
+
+    /* ================== BODY & LIGHT/DARK MODE ================== */
+    body {
+        background-color: var(--bg-light);
+        color: var(--text-light);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body.dark-mode {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+    }
+
+    /* ================== NAVBAR ================== */
+    nav {
+        animation: navSlideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        background: var(--bg-light);
+        /* box-shadow: var(--shadow-light); */
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+        padding: 0.5rem 0;
+        z-index: 1000;
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+
+    }
+
+    body.dark-mode nav {
+        background: var(--card-dark);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes navSlideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ================== NAVBAR BRAND ================== */
+    nav .navbar-brand {
+        transition: var(--transition-smooth);
+        position: relative;
+        display: inline-block;
+        padding: 0.5rem;
+    }
+
+    nav .navbar-brand::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: var(--gradient-primary);
+        transition: width 0.4s ease;
+        border-radius: 2px;
+    }
+
+    nav .navbar-brand:hover::after {
+        width: 100%;
+        animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.6;
+        }
+    }
+
+    nav .navbar-brand:hover {
+        transform: translateY(-3px) scale(1.02);
+    }
+
+    nav .navbar-brand img {
+        width: 115px;
+        height: auto;
+        position: relative;
+        filter: drop-shadow(0 4px 12px rgba(124, 58, 237, 0.3));
+        transition: all 0.4s ease;
+        animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+
+    nav .navbar-brand:hover img {
+        filter: drop-shadow(0 6px 16px rgba(124, 58, 237, 0.5));
+        transform: scale(1.05) rotate(2deg);
+        animation: none;
+    }
+
+    body.dark-mode nav .navbar-brand img {
+        filter: drop-shadow(0 4px 12px rgba(167, 139, 250, 0.4));
+    }
+
+    body.dark-mode nav .navbar-brand:hover img {
+        filter: drop-shadow(0 6px 16px rgba(167, 139, 250, 0.6));
+    }
+
+    /* ================== NAV ITEMS ================== */
+    nav ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+
+    }
+
+    .nav-link {
+        color: rgb(77 37 174) !important;
+    }
+
+    nav ul .nav-item {
+        /* background: var(--gradient-primary); */
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        font-weight: 500;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+    }
+
+    nav ul .nav-item:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    nav ul .nav-item:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    nav ul .nav-item:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    nav ul .nav-item:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    nav ul .nav-item::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s;
+    }
+
+    nav ul .nav-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: white;
+        transform: translateX(-50%);
+        transition: width 0.4s ease;
+    }
+
+    nav ul .nav-item:hover::before {
+        transform: translateX(100%);
+    }
+
+    nav ul .nav-item:hover::after {
+        width: 80%;
+    }
+
+    nav ul .nav-item:not(.NAV3):hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+    }
+
+    body.dark-mode nav ul .nav-item:not(.NAV3):hover {
+        box-shadow: 0 12px 28px rgba(167, 139, 250, 0.5);
+    }
+
+    nav ul .nav-item:active {
+        transform: translateY(-2px) scale(0.98);
+    }
+
+    /* ================== TOGGLE SWITCH ================== */
+    .toggle-container {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: fadeInUp 0.6s ease 0.5s forwards;
+        opacity: 0;
+    }
+
+    .toggle-switch {
+        position: relative;
+        width: 60px;
+        height: 30px;
+        background-color: #cbd5e0;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .toggle-switch {
+        background-color: #4a5568;
+    }
+
+    .toggle-switch:hover {
+        transform: scale(1.05);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .toggle-slider {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 24px;
+        height: 24px;
+        background-color: white;
+        border-radius: 50%;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark-mode .toggle-slider {
+        transform: translateX(-30px);
+        background-color: #2d3748;
+    }
+
+    /* ================== DISPLAY CONTROLS ================== */
+    .NAV4 {
+        display: none;
+    }
+
+    .NAV5 {
+        display: block !important;
+    }
+
+    /* ================== CARDS & CONTENT ================== */
+    .card,
+    .post-item,
+    .create-post-trigger {
+        background: var(--card-light);
+        border: 1px solid var(--border-light);
+        transition: background 0.3s ease, border 0.3s ease, transform 0.3s ease;
+    }
+
+    body.dark-mode .card,
+    body.dark-mode .post-item,
+    body.dark-mode .create-post-trigger {
+        background: var(--card-dark);
+        border-color: var(--border-dark);
+    }
+
+    .card:hover,
+    .post-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    /* ================== RESPONSIVE DESIGN ================== */
+
+    /* Large screens */
+    @media (max-width: 1200px) {
+        nav .navbar-brand img {
+            width: 100px;
+        }
+
+        nav ul .nav-item {
+            padding: 0.65rem 1.2rem;
+            font-size: 0.95rem;
+        }
+    }
+
+    /* Medium screens */
+    @media (max-width: 992px) {
+        .col-8 {
+            width: 100% !important;
+        }
+
+        .col-2 {
+            display: none !important;
+        }
+
+        nav ul {
+            justify-content: center;
+        }
+
+        nav ul .nav-item {
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Tablet */
+    @media (max-width: 790px) {
+        .navbar-brand {
+            display: none !important;
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        .NAV4 {
+            display: block;
+        }
+
+        .main-container {
+            padding: 0;
+        }
+
+        .create-post-trigger,
+        .post-item,
+        .card {
+            padding: 16px;
+        }
+
+        .modal-container,
+        .feeling-content {
+            width: 95%;
+            max-width: 95%;
+        }
+
+        nav .navbar-brand img {
+            width: 90px;
+        }
+
+        nav ul {
+            flex-direction: row;
+
+            gap: 0.3rem;
+        }
+
+        nav ul .nav-item {
+            padding: 0.5rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-slider {
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+        }
+
+        body.dark-mode .toggle-slider {
+            transform: translateX(-24px);
+        }
+    }
+
+    /* Mobile landscape */
+    @media (max-width: 640px) {
+
+        .NAV5 {
+            display: none !important;
+        }
+
+        nav {
+            padding: 0.5rem;
+        }
+
+        nav ul {
+            flex-direction: row;
+            width: 100%;
+            gap: 0.5rem;
+        }
+
+        nav ul .nav-item {
+            width: 100%;
+            text-align: center;
+            padding: 0.75rem;
+        }
+
+        .toggle-container {
+            margin-top: 0.5rem;
+        }
+    }
+
+    /* Small mobile */
+    @media (max-width: 480px) {
+        .NAV5 {
+            display: none !important;
+        }
+
+        .navbar-brand {
+            display: none;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            font-size: 16px;
+        }
+
+        .trigger-input {
+            padding: 10px 16px;
+            font-size: 15px;
+        }
+
+        .trigger-btn {
+            font-size: 13px;
+            padding: 10px 8px;
+        }
+
+        .post-textarea {
+            font-size: 16px;
+        }
+
+        .image-grid.multiple {
+            grid-auto-rows: 120px;
+        }
+
+        nav ul .nav-item {
+            padding: 0.65rem;
+            font-size: 0.85rem;
+        }
+
+        .toggle-switch {
+            width: 48px;
+            height: 24px;
+        }
+
+        .toggle-slider {
+            width: 18px;
+            height: 18px;
+        }
+
+        body.dark-mode .toggle-slider {
+            transform: translateX(-24px);
+        }
+    }
+
+    /* Extra small mobile */
+    @media (max-width: 360px) {
+        body {
+            padding: 5px;
+        }
+
+        nav {
+            padding: 0.3rem;
+        }
+
+        nav ul .nav-item {
+            padding: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .create-post-trigger,
+        .post-item,
+        .card {
+            padding: 12px;
+        }
+    }
+
+    /* ================== ANIMATIONS ================== */
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .animate-pulse {
+        animation: pulse 2s infinite;
+    }
+
+    /* Smooth scroll behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Focus states for accessibility */
+    nav ul .nav-item:focus,
+    .toggle-switch:focus {
+        outline: 2px solid rgba(124, 58, 237, 0.5);
+        outline-offset: 2px;
+    }
+
+    body.dark-mode nav ul .nav-item:focus,
+    body.dark-mode .toggle-switch:focus {
+        outline-color: rgba(167, 139, 250, 0.5);
+    }
+
+    /* Print styles */
+    @media print {
+        nav {
+            box-shadow: none;
+        }
+
+        .toggle-container,
+        .NAV4 {
+            display: none !important;
+        }
+    }
+</style>
+
+<body>
+    <!-- start nav bar  -->
+    <nav style="background-color: transparent !important;" class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="./images/clixLogo.png" style="padding-top: 25px;" alt=""></a>
+
+            <!-- ✅ أصلحت ترتيب العناصر (شلت div من جوه ul) -->
+            <div style="display: block !important;" class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100 justify-content-between align-items-center">
+
+                    <li class="nav-item NAV1">
+                        <a class="nav-link" aria-current="page" href="#"> <i class="fa-solid fa-house fs-2"></i></a>
+                    </li>
+                    <li class="nav-item NAV2">
+                        <a class="nav-link" href="#"><i class="fa-solid fa-user fs-2"></i></a>
+                    </li>
+                    <li class="nav-item NAV3 user_info">
+                        <nav class="navbar">
+                            <div class="toggle-container">
+                                <div class="toggle-switch" id="darkModeToggle">
+                                    <div class="toggle-slider">
+                                        <span id="modeIcon">☀️</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </li>
+                    <li class="nav-item NAV4" title="users-list">
+                        <a class="nav-link" href="#"><i class="fa-solid fa-users"></i></a>
+                    </li>
+                    <li class="nav-item NAV5" title="users-list">
+                        <img src="" alt="" style="padding: 10px;  width: 70px; aspect-ratio: 1; border-radius: 50%;">
+                        <h6></h6>
+                    </li>
+                    <li class="nav-item NAV6" title="log-out">
+                        <a title="log-out" class="nav-link" href="#" title="users-list"><i
+                                class="fa-solid fa-door-open"></i></a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="col-12 text-center  p-4 col-user " style="padding: 10px !important;     box-shadow: -1px 0px 5px #ccc;
+    z-index: 1223123124;">
+        <h1 class="h1">The Latest Users</h1>
+
+    </div>
+    <!-- end nav bar  -->
+    <!-- axios.js -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- bootstrap -->
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- script add dark light toggle   -->
+    <script>
+        const toggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const modeIcon = document.getElementById('modeIcon');
+        document.querySelector(".toggle-switch").style.backgroundColor = "wheat";
+
+        // تحميل الوضع المحفوظ
+        let isDark = false;
+
+        // save state of dark or light mode in localStorage
+        let modeState = localStorage.getItem('mode') || 'dark';
+        // chsnge color of page
+        if (modeState === 'dark') {
+            addDarkReload()
+        } else {
+            removeDarkReload()
+        }
+        toggle.addEventListener('click', () => {
+            isDark = !isDark;
+
+            if (isDark) {
+                localStorage.setItem('mode', 'dark');
+
+                body.classList.add("dark-mode");
+                addDarkReload()
+            } else {
+                modeState = 'light';
+                localStorage.setItem('mode', 'light');
+                body.classList.remove("dark-mode");
+                removeDarkReload()
+            }
+        });
+        // function to add dark mode on reload
+        function addDarkReload() {
+            modeIcon.textContent = '🌙';
+            document.querySelector(".toggle-slider").style.transform = "translateX(-30px)";
+            document.querySelector(".toggle-switch").style.backgroundColor = "darkblue";
+            body.classList.add("dark-mode");
+        }
+        // function to remove dark mode on reload
+        function removeDarkReload() {
+            document.querySelector(".toggle-slider").style.transform = "translateX(0px)";
+            document.querySelector(".toggle-switch").style.backgroundColor = "wheat";
+            modeIcon.textContent = '☀️';
+            body.classList.remove("dark-mode");
+        }
+
+    </script>
+    <script>
+        const user = JSON.parse(localStorage.getItem("user_info") || null);
+        let profileImage = document.querySelector(".NAV5 ");
+        profileImage.innerHTML = `
+    <img src="${user.profile_image}" alt="profile image"
+        style="padding-bottom: 15px;  width: 70px; aspect-ratio: 1; border-radius: 50%;"
+        onerror="this.src='./images/453178253_471506465671661_2781666950760530985_n.png'">      
+        `
+        // start logic of navbar
+        // reload page when iclick on logo and fa house ic
+        document.querySelector(".navbar-brand").addEventListener("click", () => {
+            window.location.reload()
+        })
+
+        document.querySelector(".fa-house").addEventListener("click", () => {
+            window.location.href = "./index.html"
+        })
+
+        // go to profile page 
+        document.querySelector(".fa-user").addEventListener("click", () => {
+            localStorage.setItem("id", user?.id || "")
+            window.location.href = "./accounts.html"
+        })
+
+        // go to users page
+        document.querySelector(".NAV4").addEventListener("click", () => {
+            window.location.href = "./users.html"
+        })
+        // end logic of navbar
+        // get response User
+        async function getPoststart() { // حات اليوزر
+            console.log("getPoststart");
+            try {
+                let res = await axios.get(`https://tarmeezacademy.com/api/v1/posts?limit=50&page=${1}`);
+                console.log(res);
+                for (let item of res.data.data) {
+                    showUsers(item)
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        const usersContainer = document.querySelector(".col-user");
+        getPoststart()
+        function showUsers(userData) {
+            const user = document.createElement("div");
+            user.className = "user ";
+            user.setAttribute("id", userData.author.id)
+            const link = document.createElement("a");
+            link.href = "./accounts.html";
+            link.className = "text-decoration-none user d-flex gap-3 align-items-center pb-3 mb-3 border-bottom";
+
+            user.appendChild(link);
+
+            const img = document.createElement("img");
+            img.src = userData.author.profile_image;
+            img.alt = "";
+            img.style.width = "50px";
+            img.style.height = "50px";
+            img.style.borderRadius = "50%";
+            // لما الصورة الأصلية تفشل في التحميل
+            img.onerror = function () {
+                this.src = "./images/453178253_471506465671661_2781666950760530985_n.png";
+            };
+
+            // الاسم
+            const h4 = document.createElement("h4");
+
+            h4.style.fontSize = "clamp(1rem, 1.6vw, 2rem)";
+            h4.style.color = "#aa40cc";
+            h4.innerText = userData.author.name;
+
+            // ضيف حدث النجاح
+            img.onload = function () {
+                // الصورة اتحملت → ضيف الصورة والاسم
+                link.appendChild(img);
+                link.appendChild(h4);
+                usersContainer.appendChild(user);
+            }
+
+            // go to user account when i click on user
+            goToAccountUser(user);
+
+            // prevent reapeting users
+
+
+            setTimeout(() => {
+                document.querySelectorAll('.user').forEach(el => {
+
+                    if (document.querySelectorAll('.user')) {
+                        if (document.querySelectorAll('.user')) {
+                            // get elemtnt 
+                            document.querySelectorAll('.user').forEach((el, index) => {
+                                // to cimpare Elemnt in all Element
+                                document.querySelectorAll('.user').forEach(ele => {
+                                    // to prevent reapeting
+                                    if (el.children[0].src === ele.children[0].src) {
+                                        //   el.remove() // ان شاء الله تشتغل 
+                                    }
+                                })
+
+                            })
+                        }
+                    }
+                })
+            }, 100);
+            // the true code is underneath this comment
+        }
+
+        // go to account when ic clock on user
+        function goToAccountUser(card) {
+            card.addEventListener("click", () => {
+                const posterId = card.getAttribute("id");
+                // ssave id in local storage
+                localStorage.setItem("id", posterId)
+                console.log(posterId);
+            })
+        }
+
+        // log out function
+        let logout = document.querySelector(".NAV6")
+        logout.addEventListener("click", () => {
+            localStorage.removeItem("token")
+            window.location.href = "./signup_login.html"
+        })
+    </script>
+</body>
+
+</html>

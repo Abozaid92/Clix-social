@@ -1,0 +1,3092 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clix</title>
+    <!-- !-- bootstrap -->
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Animate.css CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!--  stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+    <!--  start favicon  -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="./images/favicon.ico" />
+
+    <!-- PNG favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+    <!-- Android / Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./images/android-chrome-512x512.png" />
+
+    <!-- Apple iOS icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png" />
+
+    <!-- SVG icon (modern browsers) -->
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
+
+    <!-- Safari pinned tab (macOS) -->
+    <link rel="mask-icon" href="./images/safari-pinned-tab.svg" color="#0a84ff" />
+
+    <!-- Web manifest (for Android PWA) -->
+    <link rel="manifest" href="./images/site.webmanifest" />
+
+    <!-- Windows & general theme colors -->
+    <meta name="msapplication-TileColor" content="#0a84ff" />
+    <meta name="theme-color" content="#0a84ff" />
+
+    <!--  end favicon  -->
+
+    <style>
+        /* ================== THEME VARIABLES ================== */
+        :root {
+            /* Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-hover: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+
+            /* Primary Colors */
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-light: rgba(99, 102, 241, 0.1);
+            --primary-glow: rgba(99, 102, 241, 0.25);
+
+            /* Accent */
+            --accent: #ec4899;
+            --accent-light: rgba(236, 72, 153, 0.1);
+
+            /* Status */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+
+            /* Borders & Shadows */
+            --border: #dee2e6;
+            --border-light: #e9ecef;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-accent: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+            --gradient-cover: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+        }
+
+        body.dark-mode {
+            /* Dark Theme */
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-hover: #3d3d3d;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --primary: #818cf8;
+            --primary-hover: #a5b4fc;
+            --primary-light: rgba(129, 140, 248, 0.15);
+            --primary-glow: rgba(129, 140, 248, 0.3);
+
+            --accent: #f472b6;
+            --accent-light: rgba(244, 114, 182, 0.15);
+
+            --border: #404040;
+            --border-light: #505050;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6);
+            --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+            --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.8);
+        }
+
+        /* ================== RESET ================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* ================== SCROLLBAR ================== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* ================== NAVBAR ================== */
+
+        /* ================== NAVBAR ================== */
+        nav {
+            animation: navSlideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        @keyframes navSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav .navbar-brand {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        nav .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+
+        nav .navbar-brand:hover::after {
+            width: 100%;
+        }
+
+        nav .navbar-brand:hover {
+            transform: translateY(-3px);
+        }
+
+        nav .navbar-brand img {
+            width: 115px;
+            position: absolute;
+            top: -51px;
+            filter: drop-shadow(0 4px 12px rgba(124, 58, 237, 0.3));
+            transition: all 0.4s ease;
+        }
+
+        nav .navbar-brand:hover img {
+            filter: drop-shadow(0 6px 16px rgba(124, 58, 237, 0.5));
+            transform: scale(1.05);
+        }
+
+        body.dark-mode nav .navbar-brand img {
+            filter: drop-shadow(0 4px 12px rgba(167, 139, 250, 0.4));
+        }
+
+        body.dark-mode nav .navbar-brand:hover img {
+            filter: drop-shadow(0 6px 16px rgba(167, 139, 250, 0.6));
+        }
+
+        nav ul .nav-item {
+            color: var(--gradient-primary);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            /* box-shadow: var(--shadow-colored); */
+            height: fit-content;
+            background-color: transparent;
+        }
+
+        .nav-item i {
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            color: var(--primary);
+        }
+
+        nav ul .nav-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        nav ul .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: white;
+            transform: translateX(-50%);
+            transition: width 0.4s ease;
+        }
+
+        nav ul .nav-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        nav ul .nav-item:hover::after {
+            width: 80%;
+        }
+
+        nav ul .nav-item:not(.NAV3):hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.4);
+        }
+
+        nav ul .nav-item:active {
+            transform: translateY(-2px);
+        }
+
+        .navbar-brand {
+            width: 100px;
+        }
+
+        /* control on disply */
+        .NAV4 {
+            display: none;
+        }
+
+        /* ================== toggle dark and light mode ================== */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: #ccc;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* ================== COVER SECTION ================== */
+        .cover-section {
+            background: var(--bg-primary);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            animation: coverSlide 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes coverSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover-photo {
+            height: clamp(200px, 40vw, 400px);
+            background: var(--gradient-cover);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: bold;
+        }
+
+        .cover-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+        }
+
+        /* ================== PROFILE BAR ================== */
+        .profile-bar {
+            background: var(--bg-primary);
+            padding: 0 clamp(0.5rem, 3vw, 2rem) clamp(0.75rem, 2vw, 1rem);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            position: relative;
+            flex-wrap: wrap;
+            gap: clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .profile-left {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.75rem, 2vw, 1rem);
+            flex: 1;
+            min-width: min(300px, 100%);
+        }
+
+        .profile-picture {
+            width: clamp(100px, 20vw, 168px);
+            height: clamp(100px, 20vw, 168px);
+            min-width: 80px;
+            min-height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-primary);
+            margin-top: clamp(-50px, -10vw, -80px);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 16px var(--primary-glow);
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            animation: avatarPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes avatarPop {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            60% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .profile-picture:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name-section {
+            padding-bottom: clamp(0.25rem, 1vw, 0.5rem);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .profile-name {
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .friends-count {
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        /* ================== ACTION BUTTONS ================== */
+        .profile-actions {
+            display: flex;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            padding-bottom: clamp(0.25rem, 1vw, 0.5rem);
+            width: auto;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: clamp(0.4rem, 1.5vw, 0.6rem) clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--primary-glow);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* ================== NAVIGATION TABS ================== */
+        .profile-tabs {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            padding: 0 clamp(0.5rem, 3vw, 2rem);
+            display: flex;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .profile-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            padding: clamp(0.75rem, 2vw, 1rem);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--primary-light);
+            opacity: 0;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            transition: opacity 0.3s;
+        }
+
+        .tab:hover::before {
+            opacity: 1;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* ================== CONTENT GRID ================== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(300px, 360px) 1fr;
+            gap: clamp(0.5rem, 2vw, 1rem);
+            padding: clamp(0.5rem, 2vw, 1rem);
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        /* ================== SIDEBAR ================== */
+        .sidebar-section {
+            display: block !important;
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+            animation: sidebarSlide 0.6s ease;
+        }
+
+        @keyframes sidebarSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: bold;
+            color: var(--text-primary);
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .intro-item {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.5rem, 1.5vw, 0.75rem);
+            padding: clamp(0.5rem, 1.5vw, 0.75rem) 0;
+            color: var(--text-primary);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            transition: all 0.3s;
+            border-radius: var(--radius-sm);
+        }
+
+        .intro-item:hover {
+            background: var(--bg-secondary);
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .intro-icon {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            width: 32px;
+            text-align: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            margin-top: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .photo-item {
+            aspect-ratio: 1;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            margin-top: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .friend-item {
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .friend-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .friend-avatar {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: 0.25rem;
+            transition: transform 0.3s;
+        }
+
+        .friend-item:hover .friend-avatar {
+            transform: scale(1.05);
+        }
+
+        .friend-name {
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            color: var(--text-primary);
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ================== POSTS SECTION ================== */
+        .posts-section {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .create-post {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: clamp(0.75rem, 2vw, 1rem);
+            box-shadow: var(--shadow-md);
+            animation: postAppear 0.5s;
+        }
+
+        @keyframes postAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .create-post-top {
+            display: flex;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .post-avatar {
+            width: clamp(36px, 8vw, 40px);
+            height: clamp(36px, 8vw, 40px);
+            min-width: 36px;
+            min-height: 36px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .fa-comment {
+            font-size: 20px;
+        }
+
+        .post-input {
+            flex: 1;
+            min-width: 0;
+            padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
+            border-radius: var(--radius-full);
+            border: none;
+            background: var(--bg-secondary);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .post-input:hover {
+            background: var(--bg-hover);
+            transform: scale(1.01);
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-around;
+            padding-top: clamp(0.25rem, 1vw, 0.5rem);
+            border-top: 1px solid var(--border);
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            flex-wrap: wrap;
+        }
+
+        .post-action-btn {
+            flex: 1;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            padding: clamp(0.4rem, 1.5vw, 0.5rem);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            transition: all 0.3s;
+        }
+
+        .post-action-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ================== POST CARD ================== */
+        .post-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            animation: postSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        }
+
+        @keyframes postSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .post-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .post-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .post-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .post-header {
+            padding: clamp(0.75rem, 2vw, 1rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: clamp(0.5rem, 1.5vw, 0.75rem);
+        }
+
+        .post-user-info {
+            display: flex;
+            gap: clamp(0.5rem, 1.5vw, 0.75rem);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .post-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .post-details h4 {
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .post-time {
+            font-size: clamp(0.75rem, 1.8vw, 0.8rem);
+            color: var(--text-muted);
+        }
+
+        .post-menu {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .post-menu:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .post-content {
+            padding: 0 clamp(0.75rem, 2vw, 1rem) clamp(0.75rem, 2vw, 1rem);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            word-wrap: break-word;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: clamp(300px, 60vw, 500px);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(2rem, 6vw, 4rem);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .post-image:hover {
+            transform: scale(1.02);
+        }
+
+        .post-stats {
+            padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .post-reactions {
+            display: flex;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            align-items: center;
+        }
+
+        .post-actions-bottom {
+            padding: clamp(0.25rem, 1vw, 0.5rem) clamp(0.75rem, 2vw, 1rem) clamp(0.4rem, 1.5vw, 0.5rem);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+        }
+
+        .post-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(0.25rem, 1vw, 0.5rem);
+            padding: clamp(0.4rem, 1.5vw, 0.5rem);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .post-action:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ================== THEME TOGGLE ================== */
+        .theme-toggle {
+            position: fixed;
+            bottom: clamp(15px, 4vw, 30px);
+            right: clamp(15px, 4vw, 30px);
+            width: clamp(48px, 12vw, 60px);
+            height: clamp(48px, 12vw, 60px);
+            min-width: 48px;
+            min-height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 16px var(--primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(20px, 5vw, 26px);
+            color: white;
+            z-index: 999;
+            transition: all 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        /* ================== RESPONSIVE DESIGN ================== */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-section {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            nav .navbar-brand img {
+                width: 100px;
+                top: -45px;
+            }
+
+            .NAV4 {
+                display: block;
+            }
+
+            .cover-photo {
+                height: clamp(200px, 35vw, 300px);
+            }
+
+            .profile-picture {
+                margin-top: clamp(-40px, -8vw, -60px);
+            }
+
+            .col-9.posts {
+                flex: 1 !important;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+            .col-9.posts {
+                flex: 1 !important;
+            }
+
+            .navbar-brand {
+                width: 100px;
+                height: 100px;
+            }
+
+            .navbar-brand img {
+                top: -20px !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .search-box {
+                display: none;
+            }
+
+            .navbar {
+                padding: 0.5rem;
+            }
+
+            .cover-photo {
+                border-radius: 0;
+            }
+
+            .cover-section {
+                border-radius: 0;
+            }
+
+            .profile-bar {
+                flex-direction: column;
+                align-items: center;
+                padding: 0 0.5rem 1rem;
+            }
+
+            .profile-left {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                min-width: 100%;
+            }
+
+            .profile-name {
+                text-align: center;
+            }
+
+            .profile-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .profile-tabs {
+                padding: 0 0.5rem;
+                gap: 0;
+            }
+
+            .tab {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .post-image {
+                max-height: 300px;
+            }
+
+            .create-post-actions {
+                flex-direction: column;
+            }
+
+            .post-action-btn {
+                width: 100%;
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .profile-picture {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+                margin-top: -40px;
+            }
+
+            .navbar-brand {
+                display: none;
+            }
+
+            .btn {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .nav-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+
+            .post-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ================== UTILITY CLASSES ================== */
+        ::selection {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ================== HOVER EFFECTS - Desktop Only ================== */
+        @media (hover: hover) and (pointer: fine) {
+
+            .post-card:hover,
+            .create-post:hover,
+            .sidebar-section:hover {
+                transform: translateY(-2px);
+            }
+
+            .friend-item:hover {
+                animation: friendWiggle 0.5s ease;
+            }
+
+            @keyframes friendWiggle {
+
+                0%,
+                100% {
+                    transform: translateY(-4px) rotate(0deg);
+                }
+
+                25% {
+                    transform: translateY(-6px) rotate(-2deg);
+                }
+
+                75% {
+                    transform: translateY(-6px) rotate(2deg);
+                }
+            }
+
+            .photo-item:hover {
+                animation: photoZoom 0.4s ease;
+            }
+
+            @keyframes photoZoom {
+
+                0%,
+                100% {
+                    transform: scale(1.05);
+                }
+
+                50% {
+                    transform: scale(1.1) rotate(5deg);
+                }
+            }
+        }
+
+        /* ================== TOUCH OPTIMIZATIONS ================== */
+        @media (hover: none) and (pointer: coarse) {
+
+            .btn,
+            .nav-icon,
+            .post-action,
+            .post-action-btn,
+            .tab {
+                min-height: 44px;
+            }
+        }
+
+        /* ================== ACCESSIBILITY ================== */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ================== HIGH CONTRAST MODE ================== */
+        @media (prefers-contrast: high) {
+            :root {
+                --border: #000;
+                --shadow-md: none;
+                --shadow-lg: none;
+            }
+
+            body.dark-mode {
+                --border: #fff;
+            }
+
+            .post-card,
+            .create-post,
+            .sidebar-section {
+                border: 2px solid var(--border);
+            }
+        }
+
+        /* ================== SAFE AREAS FOR NOTCHED DEVICES ================== */
+        @supports (padding: max(0px)) {
+            body {
+                padding-bottom: max(10px, env(safe-area-inset-bottom));
+            }
+
+            .theme-toggle {
+                bottom: max(30px, calc(env(safe-area-inset-bottom) + 15px));
+                right: max(30px, calc(env(safe-area-inset-right) + 15px));
+            }
+
+            .navbar {
+                padding-top: max(0.5rem, env(safe-area-inset-top));
+            }
+        }
+
+        /* ================== PRINT STYLES ================== */
+        @media print {
+
+            .theme-toggle,
+            .nav-icons,
+            .profile-actions,
+            .profile-tabs,
+            .create-post,
+            .post-actions-bottom {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .post-card,
+            .sidebar-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* ================== LANDSCAPE MODE ================== */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .cover-photo {
+                height: 150px;
+            }
+
+            .profile-picture {
+                margin-top: -40px;
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+
+        /* ================== LOADING STATES ================== */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg,
+                    var(--border) 25%,
+                    var(--bg-hover) 50%,
+                    var(--border) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* ================== EXTRA ANIMATIONS ================== */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .bounce-enter {
+            animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ================== SMOOTH SCROLLING ================== */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        .profile-tabs,
+        .content-grid {
+            scroll-behavior: smooth;
+        }
+
+        /* ================== OVERFLOW FIX ================== */
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* ================== TEXT UTILITIES ================== */
+        .text-ellipsis {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .word-break {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* ================== FLEX UTILITIES ================== */
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ================== SPACING UTILITIES ================== */
+        .mb-20 {
+            margin-bottom: clamp(12px, 3vw, 20px);
+        }
+
+        .mt-20 {
+            margin-top: clamp(12px, 3vw, 20px);
+        }
+
+        .p-20 {
+            padding: clamp(12px, 3vw, 20px);
+        }
+
+        /* ================== ADDITIONAL ENHANCEMENTS ================== */
+        .nav-icon,
+        .btn,
+        .tab,
+        .post-action,
+        .post-action-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-icon::before,
+        .btn::before,
+        .post-action::before,
+        .post-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-icon:active::before,
+        .btn:active::before,
+        .post-action:active::before,
+        .post-action-btn:active::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* ================== GRADIENT TEXT ================== */
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* خليك تتأكد إن عناصر الشبكة ما بتمددش الـ sidebar */
+        .content-grid {
+            align-items: start;
+            /* يثبت العناصر من فوق بدل ما تتمدد */
+        }
+
+        /* wrapper اختياري للوضوح */
+        .sidebar-wrapper {
+            position: relative;
+            display: block;
+        }
+
+        /* قواعد الـ sticky الصحيحة */
+        .sidebar-sticky {
+            position: sticky;
+            top: 1rem;
+            /* المسافة من فوق */
+            align-self: start;
+            /* يمنع التمدد في grid/flex */
+            height: auto;
+            max-height: calc(100vh - 2rem);
+            /* يترك مكان للرأس/حواف */
+            overflow: auto;
+            /* لو المحتوى طويل يبقى scroll داخل الصندوق */
+            margin-top: 1rem;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ================== BADGE ================== */
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        /* ================== TOOLTIP ================== */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            padding: 6px 12px;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        [data-tooltip]:hover::before {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* ================== FINAL POLISH ================== */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        input,
+        textarea,
+        button {
+            font-family: inherit;
+        }
+
+        /* ================== END ================== */
+    </style>
+</head>
+
+<body>
+    <!-- start nav bar  -->
+    <nav style="background-color: transparent !important;" class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+
+            <div style="display: block !important;" class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100 justify-content-center">
+
+                    <div class="w-100 d-flex col-10 justify-content-between All_li">
+                        <a class="navbar-brand" href="#"><img src="./images/clixLogo.png" style="padding-top: 25px;"
+                                alt=""></a>
+
+                        <li class="nav-item NAV1">
+                            <a class="nav-link " aria-current="page" href="#"> <i
+                                    class="fa-solid fa-house fs-2"></i></a>
+                        </li>
+                        <li class="nav-item NAV2">
+                            <a class="nav-link" href="#"><i class="fa-solid fa-user fs-2"></i></a>
+                        </li>
+                        <li class="nav-item NAV3 user_info">
+                            <nav class="navbar">
+                                <div class="toggle-container">
+                                    <div class="toggle-switch" id="darkModeToggle">
+                                        <div class="toggle-slider">
+                                            <span id="modeIcon">☀️</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+
+                        </li>
+                        <li class="nav-item NAV4" title="users-list">
+                            <a class="nav-link" href="#"><i class="fa-solid fa-users"></i></a>
+                        </li>
+                        <li class="nav-item NAV5" title="users-list">
+                            <img src="" alt="" style=" padding: 10px; width: 70px; aspect-ratio: 1;
+                            border-radius: 50%;">
+
+                            <h6></h6>
+                        </li>
+                        <li class="nav-item NAV6 " title="log-out">
+                            <a title="log-out" class="nav-link" href="#" title="users-list"><i title="log-out"
+                                    class="fa-solid fa-door-open"></i></a>
+                        </li>
+
+                    </div>
+            </div>
+            </ul>
+
+        </div>
+        </div>
+    </nav>
+    <!-- end nav bar  -->
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <!-- Cover Section -->
+        <div class="cover-section">
+            <div class="cover-photo"></div>
+        </div>
+
+        <!-- Profile Bar -->
+        <div class="profile-bar">
+            <div class="profile-left">
+                <div style="width: 160px; aspect-ratio: 1;"
+                    class="profile-picture  rounded-circle d-flex justify-content-center align-items-center">
+                    <img src="" alt="" class="w-100 h-100 rounded-circle">
+                </div>
+                <div class="profile-name-section">
+                    <h1 class="profile-name">أحمد حسن</h1>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn btn-danger w-100 band">Block 🚫</button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Sidebar -->
+            <!-- Sidebar -->
+            <div style="position: relative;">
+
+                <!-- Photos Section (Block List) -->
+                <div class="sidebar-section block-section" style="margin-top: 1rem;">
+                    <h2 class="section-title text-center text-danger">Block list</h2>
+
+                </div>
+
+                <!-- Info Section -->
+                <div class="sidebar-section sidebar-section sidebar-sticky">
+                    <h2 class="section-title">The Informations</h2>
+                    <div class="intro-item namee"
+                        style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0;">
+                        <span class="intro-icon"><i style="color: #ffc83d; font-size: 25px;"
+                                class="fa-solid fa-user"></i></span>
+                        <span class="flex-fill">Name :</span>
+                        <span class="the-name fw-bold">name</span>
+                    </div>
+
+                    <div class="intro-item emaile"
+                        style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0;">
+                        <span class="intro-icon"><i class="fa-solid fa-envelope" style="font-size: 25px;"></i></span>
+                        <span class="flex-fill">Email :</span>
+                        <span class="the-email fw-bold">abrahm2m@gmail.com</span>
+                    </div>
+
+                    <div class="intro-item usere"
+                        style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0;">
+                        <span class="intro-icon"><i style="font-size: 25px; color: blueviolet;"
+                                class="fa-solid fa-id-card"></i></span>
+                        <span class="flex-fill">User Name :</span>
+                        <span class="the-user fw-bold">user</span>
+                    </div>
+
+                    <div class="intro-item poste"
+                        style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0;">
+                        <span class="intro-icon"><i style="color: cadetblue; font-size: 25px;"
+                                class="fa-solid fa-pen-to-square"></i></span>
+                        <span class="flex-fill">Posts Count :</span>
+                        <span class="the-posts fw-bold">3434</span>
+                    </div>
+
+                    <div class="intro-item commente"
+                        style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0;">
+                        <span class="intro-icon"><i class="fa-solid fa-comments"
+                                style="font-size: 25px; color: rgb(49 121 254) !important;"></i></span>
+                        <span class="flex-fill">Comments Count :</span>
+                        <span class="the-comments fw-bold">3232</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Posts Section -->
+            <div class="posts-section">
+                <!-- Create Post -->
+                <div style="order: 1;" class="  create-post">
+                    <!-- منطقة تحفيز إنشاء المنشور -->
+                    <div class=" create-post-trigger">
+                        <div class="trigger-content">
+                            <div class="avatar"><img src="" alt=""
+                                    style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                            </div>
+                            <button class="trigger-input">
+                            </button>
+                        </div>
+                        <div class="trigger-actions">
+
+                            <button class="trigger-btn">
+                                <span style="color: #45bd62; font-size: 24px;">🖼️</span>
+                                picture
+                            </button>
+                            <button class="trigger-btn trigger-feeling">
+                                <span style="color: #f7b928; font-size: 24px;">😊</span>
+                                feeling
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- modal of creat post  -->
+                <!-- نافذة إنشاء المنشور -->
+                <div class="modal-overlay" id="postModal">
+                    <div class="modal-container">
+                        <div class="header">
+                            <h2>create post</h2>
+                            <button class="close-btn">×</button>
+                        </div>
+
+                        <div class="user-info">
+                            <div class="avatar"><img src="" alt=""
+                                    style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                            </div>
+                            <div class="user-details">
+                                <h3 class="name-owner p-2">أحمد محمد</h3>
+
+                            </div>
+                        </div>
+
+                        <div class="post-content">
+                            <textarea class="post-textarea" id="postText"></textarea>
+                            <div id="feelingDisplay"></div>
+                        </div>
+
+                        <div class="media-preview" id="mediaPreview">
+                            <div class="image-grid" id="imageGrid"></div>
+                        </div>
+
+                        <div class="add-to-post">
+                            <span>Add To Your Post</span>
+                            <div class="media-buttons">
+                                <button class="media-btn" title="picture" id="addMediaBtn">
+                                    🖼️
+                                </button>
+                                <button class="media-btn" title="feeling\activity" id="addFeelingBtn">😊</button>
+                            </div>
+                        </div>
+
+                        <input type="file" id="imageInput" accept="image/*" multiple>
+
+                        <button class="post-btn" id="postButton" disabled> post</button>
+                    </div>
+                </div>
+
+
+                <!-- نافذة اختيار الشعور -->
+                <div class="feeling-modal" id="feelingModal">
+                    <div class="feeling-content">
+                        <div class="feeling-header">
+                            <button class="back-btn">←</button>
+                            <h3>كيف تشعر؟</h3>
+                        </div>
+
+                        <div class="feeling-search">
+                            <input type="text" placeholder="ابحث عن شعور..." id="feelingSearch">
+                        </div>
+
+                        <div class="feeling-list" id="feelingList"></div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="modal-overlay modal-comments " id="postModal">
+                <div class="modal-container">
+                    <div class="header">
+                        <h2 class="text-center col-11 owner-post"></h2>
+                        <button class="close-btn close-btn-comment">×</button>
+                    </div>
+
+                    <div class="user-info">
+                        <div class="avatar"><img src="" alt=""
+                                style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                        </div>
+                        <div class="user-details">
+                            <h3 class="name-owner p-2"></h3>
+
+                        </div>
+                    </div>
+
+                    <div class="post-content">
+                        <h4 class="title-modal-comment"></h4>
+                        <h3 class="body-modal-comment"></h3>
+                        <img src="" class=" img-modal-comment " alt="">
+                        <!-- <textarea class="post-textarea" id="postText"></textarea> -->
+                        <div class="comments-container">
+
+                        </div>
+                        <div class="add-comment-to-post"
+                            style="position: sticky; bottom: 0; background: white; padding: 10px; border-top: 1px solid #ddd; z-index: 10;">
+
+                        </div>
+
+
+                    </div>
+
+
+
+                </div>
+            </div>
+            <!--  end comment modal -->
+            <!-- Edit Modal -->
+            <div class="modal-overlay-edit edit" id="postModal">
+                <div class="modal-container">
+                    <div class="header">
+                        <h2>Edit post</h2>
+                        <button class="close-btn close-btn-edit">×</button>
+                    </div>
+
+                    <div class="user-info">
+                        <div class="avatar"><img src="" alt=""
+                                style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                        </div>
+                        <div class="user-details">
+                            <h3 class="name-owner p-2"> <span></span>أحمد محمد</h3>
+                        </div>
+                    </div>
+
+                    <div class="post-content">
+                        <textarea class="post-textarea post-textarea-edit" id="postText"></textarea>
+                        <div id="feelingDisplay"></div>
+                    </div>
+
+                    <div class="media-preview" id="mediaPreview">
+                        <div class="image-grid" id="imageGrid"></div>
+                    </div>
+
+                    <div class="add-to-post">
+                        <span>Add To Your Post</span>
+                        <div class="media-buttons">
+                            <button class="media-btn" title="picture" id="addMediaBtn">
+                                🖼️
+                            </button>
+                            <button class="media-btn" title="feeling\activity" id="addFeelingBtn">😊</button>
+                        </div>
+                    </div>
+
+                    <input type="file" id="imageInput" accept="image/*" multiple>
+
+                    <button class="post-btn post-btn-edit" id="postButton" disabled> post</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // main info 
+        const userI = JSON.parse(localStorage.getItem("user_info"));
+        // add profile image in nav bar 
+        document.querySelector(".NAV5 img").src = userI.profile_image;
+        // Interactive post actions
+        document.querySelectorAll('.post-action').forEach(action => {
+            action.addEventListener('click', function () {
+                const icon = this.querySelector('span');
+                const originalColor = this.style.color;
+                this.style.color = '#1877f2';
+                icon.style.transform = 'scale(1.3)';
+                icon.style.transition = 'transform 0.2s';
+
+                setTimeout(() => {
+                    this.style.color = originalColor;
+                    icon.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Nav icons animation
+        document.querySelectorAll('.nav-icon').forEach(icon => {
+            icon.addEventListener('click', function () {
+                this.style.transform = 'scale(0.85)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+
+    <!-- axios.js -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- script acc -->
+    <script>
+        let uploadedImages = []
+
+
+        const globalId = localStorage.getItem("id")
+        const user = JSON.parse(localStorage.getItem("user_info"))
+
+        // start logic of navbar
+        // reload page when iclick on logo and fa house ic
+        document.querySelector(".navbar-brand").addEventListener("click", () => {
+            window.location.reload()
+        })
+
+        document.querySelector(".fa-house").addEventListener("click", () => {
+            window.location.href = "./index.html"
+
+        })
+
+        // go to profile page 
+        document.querySelector(".fa-user").addEventListener("click", () => {
+            localStorage.setItem("id", user.id)
+            window.location.href = "./accounts.html"
+        })
+        // go to users page
+        document.querySelector(".NAV4").addEventListener("click", () => {
+            window.location.href = "./users.html"
+        })
+        // end logic of navbar
+
+
+        // get main user info   
+        async function getPoststartInfo() {
+            try {
+                let res = await axios.get(`https://tarmeezacademy.com/api/v1/users/${globalId}`); //get post
+                console.log(res.data.data)
+                showAcc(res.data.data)
+            } catch (error) {
+                console.log(error)
+                catchError(error)
+            }
+        }
+        getPoststartInfo()
+        getPoststart()
+        // check if opened my account (my id = user id) or no
+        let statePosts = null
+        if (Number(globalId) === user.id) {
+            checkId(true)
+            statePosts = true
+        } else if (Number(globalId) !== user.id) {
+            checkId(false)
+            statePosts = false
+        }
+        //  function chek block and create post component and i will pu block or no
+        function checkId(state) {
+            if (state) {
+                // delet btn (addfreind - message etc)
+                document.querySelector(".profile-actions").remove()
+                // create (leave) create post componenet (information not code)
+            } else {
+                // add block btn
+                document.querySelector(".profile-actions")
+                // remove create-post
+                document.querySelector(".create-post").remove()
+            }
+
+        }
+        // put all finction here 
+        function showAcc(data) {
+            // img & name
+            profileimageName(data)
+            // infimation side
+            fillInfo(data)
+        }
+        // put profile image and name
+        function profileimageName(data) {
+            let img = document.querySelector(".profile-picture img")
+            img.src = data.profile_image
+            let name = document.querySelector(".profile-name ")
+            name.textContent = data.name
+            img.onerror = function () {
+                img.src = "./images/453178253_471506465671661_2781666950760530985_n.png"
+            }
+        }
+        // fill information
+        function fillInfo(data) {
+            // name
+            document.querySelector(".namee .the-name").textContent = data.name
+            // email
+            document.querySelector(".emaile .the-email").textContent = data.email
+            // user name 
+            document.querySelector(".usere .the-user").textContent = data.username
+            // posts Count
+            document.querySelector(".poste .the-posts").textContent = data.posts_count
+            // comment count
+            document.querySelector(".commente .the-comments").textContent = data.comments_count
+        }
+        // 
+        // get post of user 
+        async function getPoststart() {
+            try {
+                let res = await axios.get(`https://tarmeezacademy.com/api/v1/users/${globalId}/posts`); // get main info
+                console.log(res)
+                // loop to create post
+                for (let item of res.data.data) {
+                    console.log(item)
+                    // createPost(false, item)
+                    showPosts(item)
+                    //لسه بنجرب دي 
+                    // 
+                }
+                // add attr (user and img src) to \profile-bar (need it in block)
+                let bar = document.querySelector(".profile-bar")
+                bar.setAttribute("data-user", res.data.data[0].author.username)
+                bar.setAttribute("data-img", res.data.data[0].author.profile_image)
+            } catch (error) {
+                catchError(error)
+
+                console.log(error)
+            }
+        }
+
+        //  check post 
+
+        // create-post
+        function createPost(state, poste) {
+            let cardsContainer = document.querySelector(".posts-section")
+            let card = document.createElement("div")
+            console.log(poste)
+            card.className = "post-card card"
+            card.innerHTML = `
+              <div class="خؤه head d-flex gap-10 align-items-center">
+        <img src="${poste.author.profile_image}" alt="" width="50" height="50" class="rounded-circle me-2 "
+              onerror="this.onerror=null; this.src='./images/453178253_471506465671661_2781666950760530985_n.png';"
+>
+        <div class="name flex-grow-1">
+            <h3>${poste.author.name}</h3>
+            <div class="date">${poste.created_at}</div>
+        </div> 
+        <div class="btn-container d-flex gap-3">
+        <button type="button" class="btn btn-outline-secondary share">share</button>
+    </div>
+        </div>
+    <div class="body mt-3">
+        <h3 class="title">${poste.title || ''}</h3>
+        <div class="con gap-3">
+            <h5 class="cont mb-0">${poste.body || ""}</h5>
+            <img src="${poste.image || ""}" class=" w-100" alt="">
+        </div>
+    </div>
+    <div class="comments mt-3">
+        <h2><i class="fa-solid fa-comment style="font-size:20px;"></i> ${poste.comments_count} Comments</h2>
+    </div>
+            `
+            cardsContainer.appendChild(card)
+            let head = card.querySelector(".head")
+            // prevent open modal
+            head.addEventListener("click", (e) => e.stopPropagation())
+            // my post (edit-delete-share) them posts (block share)
+            let btnContainer = card.querySelector(".btn-container")
+            // if the post in my own 
+            console.log(statePosts)
+            if (statePosts) {
+                let btnEdit = document.createElement("btn")
+                btnEdit.className = "btn btn-outline-success edit"
+                btnEdit.textContent = "Edit"
+                btnContainer.appendChild(btnEdit)
+
+                let btnDelete = document.createElement("btn")
+                btnDelete.className = "btn btn-outline-danger delete"
+                btnDelete.textContent = "Delete"
+                btnContainer.appendChild(btnDelete)
+
+                // if the post is a puplic post (not my own)
+            } else if (!statePosts) {
+                // let btnblock = document.createElement("btn")
+                // btnblock.className = "btn btn-outline-danger band"
+                // btnblock.textContent = "block"
+                // btnContainer.appendChild(btnblock)
+            }
+
+        }
+
+        // start ligic 
+        if (document.querySelector(".trigger-input")) document.querySelector(".trigger-input").addEventListener("click", openPostModal);
+        // فتح و غلق المودال
+        function openPostModal() {
+            document.getElementById('postModal').classList.add('active');
+            document.querySelector(".image-grid").innerHTML = ""
+            document.querySelector("#postModal .post-textarea").value = ""
+            console.log(document.querySelector("#postModal .post-textarea").innerHTML = "")
+
+        }
+
+        // when i click on X mark  
+        document.querySelectorAll(".close-btn").forEach(el => {
+            el.addEventListener("click", closePostModal)
+            document.querySelector(".image-grid").innerHTML = ""
+        });
+        function closePostModal() {
+            document.getElementById('postModal').classList.remove('active');
+        }
+        // open modal when i click on maun btn
+        document.querySelectorAll(".trigger-btn").forEach(btn => {
+            btn.addEventListener("click", openPostModal);
+        });
+
+        // make the name and image dynamic 
+        let avatar = document.querySelectorAll(".avatar img")
+        avatar.forEach(el => {
+            el.src = user.profile_image
+            // لما الصورة الأصلية تفشل في التحميل
+            el.onerror = function () {
+                this.src = "./images/453178253_471506465671661_2781666950760530985_n.png";
+            };
+        })
+
+        // add image
+        if (document.querySelector("#addMediaBtn")) document.querySelector("#addMediaBtn").addEventListener("click", () => {
+            document.querySelector("#imageInput").click()
+            // clean image preview (to prevemt one or two or three)
+            let cleanImage = document.querySelectorAll(".image-grid .image-item")
+            console.log(cleanImage)
+            if (cleanImage.length > 0) {
+                console.log("clean image preview")
+                let lengthclean = cleanImage.length
+                for (let i = 1; i < lengthclean; i++) {
+                    cleanImage[i].remove()
+                }
+            }
+        })
+
+        // add feeling
+        document.querySelectorAll("#addFeelingBtn").forEach(el => el.addEventListener("click", openFeelingModal))
+
+        // open feeling modal when i clcik on trigger fell btn
+        document.querySelectorAll(".trigger-feeling").forEach(el => el.addEventListener("click", openFeelingModal))
+
+
+        function openFeelingModal() {
+
+            document.getElementById('feelingModal').classList.add('active');
+            displayFeelings(feelings);
+        }
+        function closeFeelingModal() {
+            document.getElementById('feelingModal').classList.remove('active');
+        }
+        const feelings = [
+            { emoji: '😊', text: 'أنا أشعر بالسعادة' },
+            { emoji: '🍳', text: 'أنا أشعر اني مبضون' },
+            { emoji: '😍', text: 'أنا أشعر بالحب' },
+            { emoji: '😎', text: 'أنا أشعر بالروعة' },
+            { emoji: '😢', text: 'أنا أشعر بالحزن' },
+            { emoji: '😴', text: 'أنا أشعر بالنعاس' },
+            { emoji: '🤔', text: 'أنا أشعر بالتفكير العميق' },
+            { emoji: '😡', text: 'أنا أشعر بالغضب' },
+            { emoji: '🤗', text: 'أنا أشعر بالامتنان' },
+            { emoji: '🥳', text: 'أنا أشعر بالاحتفال' },
+            { emoji: '😌', text: 'أنا أشعر بالاسترخاء' },
+            { emoji: '🤩', text: 'أنا أشعر بالانبهار' },
+            { emoji: '😋', text: 'أنا أشعر بالجوع' },
+            { emoji: '🥰', text: 'أنا أشعر بالمحبة' },
+            { emoji: '😇', text: 'أنا أشعر بالالبركة' },
+            { emoji: '🤪', text: 'أنا أشعر بالجنون' },
+            { emoji: '😅', text: 'أنا أشعر بالإحراج' },
+            { emoji: '💪', text: 'أنا أشعر بالقوة' },
+            { emoji: '🎉', text: 'أنا أشعر بالحماس' },
+            { emoji: '✨', text: 'أنا أشعر بالتميز' },
+            { emoji: '🔥', text: 'أنا أشعر بالحماس الشديد' },
+            { emoji: '😔', text: 'أنا أشعر بالوحدة' },
+            { emoji: '😩', text: 'أنا أشعر بالتعب' },
+            { emoji: '😬', text: 'أنا أشعر بالقلق' },
+            { emoji: '😐', text: 'أنا أشعر بالملل' },
+            { emoji: '🤒', text: 'أنا أشعر بالمرض' },
+            { emoji: '😏', text: 'أنا أشعر بالثقة' },
+            { emoji: '🤯', text: 'أنا أشعر بالدهشة' },
+            { emoji: '😭', text: 'أنا أشعر بالكآبة' },
+            { emoji: '🤤', text: 'أنا أشعر بالجوع الشديد' },
+            { emoji: '🤓', text: 'أنا أشعر بالتركيز' },
+            { emoji: '😇', text: 'أنا أشعر بالصفاء الداخلي' },
+            { emoji: '😤', text: 'أنا أشعر بالإصرار' },
+            { emoji: '🍕', text: 'أنا أشعر بالفخر' },
+            { emoji: '🤝', text: 'أنا أشعر بالدعم' },
+            { emoji: '🥺', text: 'أنا أشعر بالحنين' },
+            { emoji: '🤫', text: 'أنا أشعر بالهدوء' },
+            { emoji: '🤍', text: 'أنا أشعر بالسلام' }
+        ];
+        // عرض المشاعر
+        function displayFeelings(list) {
+            const feelingList = document.getElementById('feelingList');
+            feelingList.innerHTML = "";
+
+            list.forEach(feeling => {
+                const div = document.createElement("div");
+                div.classList.add("feeling-item");
+                div.innerHTML = `
+      <span class="feeling-emoji">${feeling.emoji}</span>
+      <span class="feeling-text">${feeling.text}</span>
+    `;
+                div.addEventListener("click", () => selectFeeling(feeling.emoji, feeling.text));
+                feelingList.appendChild(div);
+            });
+        }
+        // فلترة المشاعر
+        function filterFeelings() {
+            const search = document.getElementById('feelingSearch').value.toLowerCase();
+            const filtered = feelings.filter(f => f.text.toLowerCase().includes(search));
+            displayFeelings(filtered);
+        }
+        // remove active when user back from feeling modal 
+        document.querySelectorAll(".back-btn").forEach(el => el.addEventListener("click", closeFeelingModal))
+
+        // عند رفع صورة
+        document.querySelectorAll("#imageInput").forEach(el => el.addEventListener("change", handleImageUpload))
+
+
+
+        // رفع الصور
+        function handleImageUpload(e) {
+            const files = Array.from(e.target.files);
+
+            files.forEach(file => {
+                if (uploadedImages.length >= 4) {
+                    alert('يمكنك إضافة 4 صور كحد أقصى');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    uploadedImages.push(event.target.result);
+                    displayImages();
+                    checkPostButton();
+                };
+                reader.readAsDataURL(file);
+            });
+            // clean image preview (to prevemt one or two or three)
+            let cleanImage = document.querySelectorAll(".image-grid .image-item")
+            console.log(cleanImage)
+            if (cleanImage.length > 0) {
+                console.log("clean image preview")
+                let lengthclean = cleanImage.length
+                for (let i = 1; i < lengthclean; i++) {
+                    cleanImage[i].remove()
+                }
+            }
+        }
+
+        // عرض الصور
+        function displayImages() {
+            const mediaPreview = document.getElementById('mediaPreview');
+            const imageGrid = document.getElementById('imageGrid');
+
+            if (uploadedImages.length === 0) {
+                mediaPreview.classList.remove('active');
+                imageGrid.innerHTML = "";
+                return;
+            }
+
+            mediaPreview.classList.add('active');
+            imageGrid.className = 'image-grid';
+
+            if (uploadedImages.length === 1) {
+                imageGrid.classList.add('single');
+            } else if (uploadedImages.length === 2) {
+                imageGrid.classList.add('double');
+            } else {
+                imageGrid.classList.add('multiple');
+            }
+
+            imageGrid.innerHTML = "";
+            uploadedImages.forEach((img, index) => {
+                const div = document.createElement("div");
+                div.classList.add("image-item");
+                // لما الصورة الأصلية تفشل في التحميل
+
+                const btn = document.createElement("button");
+                btn.classList.add("remove-image");
+
+                btn.textContent = "×";
+                btn.addEventListener("click", () => removeImage(index));
+
+                const image = document.createElement("img");
+                image.src = img;
+                image.alt = `صورة ${index + 1}`;
+
+                div.appendChild(btn);
+                div.appendChild(image);
+                imageGrid.appendChild(div);
+
+
+
+            });
+        }
+        console.log(user)
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            displayImages();
+            checkPostButton();
+        }
+
+        // كتابة نص البوست
+        const postText = document.querySelectorAll("#postText");
+        postText.forEach(el => el.addEventListener("input", checkPostButton));
+        const area = document.querySelector(".post-textarea")
+        // التحقق من زر النشر
+        function checkPostButton() {
+            // نفتح حالة الزر لو فيه نص او صور او شعور مختار
+            const postButton = document.getElementById('postButton');
+            const textVal = (area && area.value) ? area.value.trim() : "";
+            postButton.disabled = (textVal === '' && uploadedImages.length === 0 && !selectedFeeling);
+        }
+        // زر النشر
+        // document.querySelectorAll("#postButton").forEach(el => el.addEventListener("click", createPost));
+
+
+        let btnPost = document.querySelector(".post-btn")
+        if (btnPost) {
+            btnPost.onclick = () => {
+                statePosts = true
+                // لو فيه توكن نرسل للـ API، وإلا ننشئ محليأً
+                if (localStorage.getItem("token")) createPosts();
+                else createPosts();
+            }
+        }
+        // create post
+        async function createPosts() {
+            if (localStorage.getItem("token")) {
+                let config = {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem("token")}`
+                    }
+                }
+                // span feeling
+
+                let spanFeeling = document.querySelector(".feeling-tag span")
+
+                try {
+                    const formData = new FormData();
+                    if (spanFeeling) formData.append("title", spanFeeling.textContent);
+                    if (area.value) formData.append("body", area.value);
+                    if (document.getElementById('imageInput').files[0]) {
+                        formData.append("image", document.getElementById('imageInput').files[0])
+                    };
+                    let res = await axios.post(`https://tarmeezacademy.com/api/v1/posts`, formData, config)
+                    document.querySelector(".modal-overlay").classList.remove("active")
+                    console.log(res.data.data)
+                    showPosts(res.data.data, true)
+                    // getResponse()
+
+                } catch (error) {
+                    catchError(error)
+
+                    console.log(error)
+                }
+            }
+        }
+        // to 
+        let checkBlock = true
+
+        // create and show posts
+        function showPosts(posts, state = false) {
+            // card
+            let cardsContainer = document.querySelector(".posts-section")
+
+            console.log(posts)
+            let card = document.createElement("div");
+            card.innerHTML = `
+            <div class="post-card card">
+       <div class="مؤامل وين صرتي head d-flex gap-10 align-items-center">
+        <img src="${posts.author.profile_image}" alt="" width="50" height="50" class="rounded-circle me-2 "
+              onerror="this.onerror=null; this.src='./images/453178253_471506465671661_2781666950760530985_n.png';"
+>
+        <div class="name flex-grow-1">
+            <h3>${posts.author.name}</h3>
+            <div class="date">${posts.created_at}</div>
+        </div> 
+        <div class="btn-container d-flex">
+        <button type="button" class="btn btn-outline-secondary share">share</button>
+    </div>
+        </div>
+    <div class="body mt-3">
+        <h3 class="title">${posts.title || ''}</h3>
+        <div class="con gap-3">
+            <h5 class="cont mb-0">${posts.body || ""}</h5>
+            <img src="${posts.image || ""}" class=" w-100" alt="">
+        </div>
+    </div>
+    <div class="comments mt-3">
+        <h2><i class="fa-solid fa-comment" ></i> ${posts.comments_count} Comments</h2>
+    </div>
+    </div
+`
+            let head = card.querySelector(".head")
+            // prevent open modal
+            head.addEventListener("click", (e) => e.stopPropagation())
+            // my post (edit-delete-share) them posts (block share)
+            let btnContainer = card.querySelector(".btn-container")
+            // if the post in my own 
+            console.log(statePosts)
+            if (statePosts) {
+                let btnEdit = document.createElement("btn")
+                btnEdit.className = "btn btn-outline-success edit"
+                btnEdit.textContent = "Edit"
+                btnContainer.appendChild(btnEdit)
+
+                let btnDelete = document.createElement("btn")
+                btnDelete.className = "btn btn-outline-danger delete"
+                btnDelete.textContent = "Delete"
+                btnContainer.appendChild(btnDelete)
+                if (checkBlock) {
+                    // call list of block
+                    showBlockList()
+                    console.log("block should be work")
+                    checkBlock = false
+                }
+                // if the post is a puplic post (not my own)
+            } else if (!statePosts) {
+                let btnblock = document.createElement("btn")
+                btnblock.className = "btn btn-outline-danger band"
+                btnblock.textContent = "block"
+                btnContainer.appendChild(btnblock)
+            }
+
+
+
+
+            //------------------ share the post -------------------
+            let share = card.querySelector(".share");
+            share.addEventListener("click", (e) => {
+                console.log("share block clicked")
+                shareAllfunction(card, e)
+            })
+            // -------------------- edit -----------------------------
+            let btnEdit = card.querySelector(".edit")
+            if (btnEdit) {
+                btnEdit.addEventListener('click', () => {
+                    editAllfunction(card)
+                })
+
+            }
+            // ------------------- block ----------------------------------
+            let block = document.querySelectorAll(".band")
+            console.log(block)
+            if (block) {
+                block.forEach(elem => elem.onclick = () => {
+                    console.log("blocked")
+                    setTimeout(async () => {
+                        window.location.href = "./index.html"
+                        console.log("redirecting to home page")
+                    }, 1000);
+                    let imgBlock = card.querySelector(" .head img")
+                    blockUser(elem.closest(".profile-bar").getAttribute("data-user"), elem.closest(".profile-bar").getAttribute("data-img"))
+                    // delete the post i haved block it
+                    let allCard = document.querySelectorAll(".card")
+                    let getBlocked = getBlockedusers()
+                    let is
+                    // numbet of tru (to delteall card og user i blocked it )
+
+                    // loop on all cards
+                    allCard.forEach(el => {
+                        // get the elemnt his user in blovked list (we add it in prevous btn)
+                        getBlocked.some(ele => {
+                            // condition
+                            is = ele.userName === el.parentElement.getAttribute("data-user")
+                        })
+
+                        // var ti check the modal of block list once upon 
+                        let check = true
+                        if (is) {
+                            let parent = el
+                            // deelet eleuserName from [getBlocked] to prevent deltete all element
+                            console.log(el.remove()) // المفروض ان الحظر اشتغل 
+                            parent.innerHTML = `
+  <h1 class= "">user blocked </h1>
+  <h3>go to block list</h3>`
+                            check = false
+                            return
+                        }
+
+                    })
+                })
+            }
+            // -------------------- delete -----------------------------
+            let btnDelete = card.querySelectorAll(".delete")
+            if (btnDelete) {
+                btnDelete.forEach(elem => elem.onclick = async (e) => {
+                    let deltetId = elem.closest(".card").parentElement.getAttribute("data-number")
+                    console.log(deltetId)
+                    DeletePost(deltetId)
+
+                    setTimeout(() => {
+                        window.location.reload()
+                    }, 800);
+                })
+
+            }
+
+            // -------------------- go to account --------------------
+            // click on name 
+            let nameAcc = card.querySelector(".name")
+            nameAcc.onclick = () => {
+                goToAccount(card)
+            }
+
+            // to get id for all card
+            card.setAttribute("data-number", posts.id)
+            card.setAttribute("data-user", posts.author.username)
+            card.setAttribute("data-user-id", posts.author.id)
+
+            if (state) {
+                cardsContainer.prepend(card);
+            } else if (cardsContainer) cardsContainer.appendChild(card);
+
+            // to show comment modal
+            card.addEventListener("click", async () => {
+                document.querySelector(".comments-container").innerHTML = ""
+                // cardsContainer.innerHTML = ""
+                let id = card.getAttribute("data-number")
+                let res = await axios.get(`https://tarmeezacademy.com/api/v1/posts/${id}`)
+                let response = res.data.data
+
+                elementModal(response, ".modal-comments")
+                showComment(response, id)
+            })
+        }
+
+
+        // place holder in modal 
+        const textarea = document.querySelector(".post-textarea");
+        if (textarea) textarea.placeholder = `Write Your Thoughts ${user.name}`
+
+        // name-owner
+        if (document.querySelector(".name-owner")) document.querySelector(".name-owner").textContent = user.name
+
+
+
+
+        // get title and body and image  and text area value to show it in share and edit
+        function getAlotElement(card, typeModal) {
+            const title = card.querySelector(".title")?.textContent || '';
+            const cont = card.querySelector(".cont")?.textContent || '';
+            // املأ textarea بالمحتوى
+            const postTextInput = document.querySelector(`${typeModal} .post-textarea`);
+            postTextInput.value = title + "\n" + "\n" + cont;
+            return postTextInput.value
+        }
+        // blob file functios use it in share and EDIT
+        async function blobFile(fd, src) {
+            const response = await fetch(src);
+            const blob = await response.blob();
+            const file = new File([blob], "shared_image.jpg", { type: blob.type });
+            fd.append("image", file);
+            return fd
+        }
+        // edit element of madal comment (create element) and edit modal
+        function elementModal(response, typeModal) {
+            console.log(response)
+            // openModal comments
+            let modalComment = document.querySelector(".modal-comments")
+            modalComment.classList.add("active")
+            // namre of the owner of the post will sho in header's tag
+            querySelect(response, typeModal)
+        }
+
+        function querySelect(response, typeModal) {
+            console.log(typeModal)
+            if (document.querySelector(`${typeModal} .owner-post`)) document.querySelector(`${typeModal} .owner-post`).textContent = `${response.author.name}'s Post`
+            // profile_image of the owner of the post
+            document.querySelector(`${typeModal} .avatar img `).src = response.author.profile_image
+            // لما الصورة الأصلية تفشل في التحميل
+            if (document.querySelector(`${typeModal} .avatar img `)) {
+                document.querySelector(`${typeModal} .avatar img `).onerror = function () {
+                    this.src = "./images/453178253_471506465671661_2781666950760530985_n.png";
+                }
+            }
+            // namre of the owner of the post next to avatar
+            document.querySelector(`${typeModal} .name-owner`).textContent = `${response.author.name}`
+            // title of the post 
+            if (document.querySelector(`${typeModal} .title-modal-comment`)) document.querySelector(`${typeModal} .title-modal-comment`).textContent = `${response.title}`
+            // body of the post
+            if (document.querySelector(`${typeModal} .body-modal-comment`)) document.querySelector(`${typeModal} .body-modal-comment`).textContent = `${response.body}`
+            // check if the user have image post
+            if (response.image && document.querySelector(`${typeModal} .img-modal-comment`)) {
+                // image of the post
+                document.querySelector(`${typeModal} .img-modal-comment`).src = `${response.image}`
+
+            }
+        }
+
+
+        function clearPost() {
+            document.getElementById('postText').value = '';
+            uploadedImages = [];
+            selectedFeeling = null;
+            document.getElementById('feelingDisplay').innerHTML = '';
+            displayImages();
+            checkPostButton();
+        }
+
+        // share function
+        function shareAllfunction(card, e) {
+            e.stopPropagation();
+            const img = card.querySelector(".con img");
+            // فتح مودال النشر
+            openPostModal();
+            let postBody = getAlotElement(card, ".modal-overlay")
+            // مسح الصور القديمة
+            uploadedImages = [];
+
+            if (img && img.src) {
+                uploadedImages.push(img.src);
+            }
+
+            displayImages(); // عرض الصورة في المودال
+            checkPostButton(); // تفعيل زر النشر لو فيه محتوى
+            // غيّر نص الزر لـ Share Post
+            const postButton = document.getElementById('postButton');
+            postButton.textContent = "Share Post";
+
+            // إزالة أي أحداث سابقة من الزر
+            const newPostButton = postButton.cloneNode(true);
+            postButton.parentNode.replaceChild(newPostButton, postButton);
+
+            newPostButton.addEventListener("click", async () => {
+                // إنشاء فورم جديد
+                const formData = new FormData();
+                formData.append("body", postBody);
+
+                if (uploadedImages.length > 0) {
+                    try {
+                        await blobFile(formData, uploadedImages[0])
+
+                    } catch (err) {
+                        catchError(error)
+
+                        console.log("Error converting image:", err);
+                    }
+                }
+
+                const config = {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem("token")}` }
+                };
+
+                try {
+                    let res = await axios.post(`https://tarmeezacademy.com/api/v1/posts`, formData, config);
+                    console.log("Shared post:", res.data.data);
+                    showPosts(res.data.data, true);
+                    closePostModal();
+                    clearPost();
+                } catch (error) {
+                    catchError(error)
+
+                    console.log(err.response?.data || err);
+                }
+            });
+
+
+        }
+        // edit function
+        function editAllfunction(card) {
+            let imageSrc = null
+            let modalEdit = document.querySelector(".modal-overlay-edit ")
+            modalEdit.classList.add("active")
+            // close Edit modal
+            if (document.querySelector(".edit .close-btn")) {
+                document.querySelector(".edit .close-btn")
+                    //         imageGrid.innerHTML = ""
+                    .addEventListener("click", () => modalEdit.classList.remove("active"))
+
+            }
+
+            //  feeling part (disabled feeling)
+            document.querySelector(".edit #addFeelingBtn")
+                .addEventListener("click", () => {
+                    // feeling item
+                    document.querySelectorAll(" .feeling-item")
+                        .forEach(el => el.addEventListener("click", (e) => {
+                            // btnig span and imoje
+                            console.log(e.target)
+                            selectFeeling(e.target.children[0].textContent, e.target.children[1].textContent)
+                            // remove feeling
+                            document.querySelector(".edit #removeFeelingBtn").addEventListener("click", () => document.querySelector(".edit #feelingDisplay").textContent = "")
+                        }))
+                })
+
+            const img = card.querySelectorAll(" img");
+            getAlotElement(card, ".edit")
+            uploadedImages = [];
+
+            if (img) {
+                img.forEach(el => uploadedImages.push(el.src));
+            }
+            let media_preview = document.querySelector(".edit .media-preview")
+            media_preview.classList.add("active")
+            let imageGrid = document.querySelector(".edit .image-grid")
+            const div = document.createElement("div");
+            div.classList.add("image-item");
+            // لما الصورة الأصلية تفشل في التحميل
+            const btn = document.createElement("button");
+            btn.classList.add("remove-image");
+            btn.textContent = "×";
+
+            const image = document.createElement("img");
+            image.src = uploadedImages[1];
+
+            div.appendChild(btn);
+            div.appendChild(image);
+            imageGrid.appendChild(div);
+
+
+            // to open select picture
+            document.querySelector(".edit #addMediaBtn").addEventListener("click", () => { document.querySelector(".edit #imageInput").click() })
+            // displayImages
+            document.querySelector(".edit #imageInput").addEventListener("change", handleImageUpload)
+
+            // get image file 
+
+            document.querySelector(".edit #imageInput").addEventListener("change", (e) => {
+                console.log(e.target.files[e.target.files.length - 1])
+                console.log(e.target.files)
+                const image1 = document.createElement("img");
+                const btn1 = document.createElement("button");
+                btn.classList.add("remove-image");
+
+                btn.textContent = "×";
+                btn.addEventListener("click", () => removeImage(index));
+                imageSrc = URL.createObjectURL(e.target.files[e.target.files.length - 1])
+                image.src = imageSrc;
+                console.log(uploadedImages)
+                div.appendChild(btn1);
+                div.appendChild(image1);
+                imageGrid.appendChild(div);
+
+            })
+
+
+            btn.addEventListener("click", () => imageGrid.textContent = "");
+            let imgUrl = document.querySelector(".edit #imageInput")
+            imgUrl.addEventListener("change", handleImageUpload)
+            console.log(imgUrl)
+            displayImages(); // عرض الصورة في المودال
+            checkPostButton(); // تفعيل زر النشر لو فيه محتوى
+            // غيّر نص الزر لـ Share Post
+            const postButton = document.querySelector(".post-btn-edit");
+            postButton.textContent = "Edit Post";
+            postButton.disabled = false
+
+            // إزالة أي أحداث سابقة من الزر
+            const newPostButton = postButton.cloneNode(true);
+            postButton.parentNode.replaceChild(newPostButton, postButton);
+            newPostButton.addEventListener("click", async () => {
+                // إنشاء فورم جديد
+                const formData = new FormData();
+                formData.append("body", document.querySelector(".edit .post-textarea").value);
+                console.log(document.querySelector(".edit .post-textarea").value)
+                // البوست مش بينتشر (انت لسه معلمتش حاجه لانو متنشرش)
+                try {
+                    blobFile(formData, imageSrc)
+
+                } catch (err) {
+                    catchError(error)
+
+                    console.log("Error converting image:", err);
+                }
+                // make data to resoponse
+                let imageFile = document.querySelector(".edit #imageInput").files[0]
+                const config = {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem("token")}`,
+                        "Content-Type": "multipart/form-data"
+
+                    }
+                };
+
+                try {
+                    let putId = card.getAttribute("data-number")
+                    let res = await axios.post(`https://tarmeezacademy.com/api/v1/posts/${putId}`, (() => {
+                        const formData1 = new FormData()
+                        //title  
+                        let spanFeeling = document.querySelector(" .edit .feeling-tag span")
+                        if (spanFeeling) formData1.append("title", spanFeeling.textContent)
+                        // body
+                        let bodyVal = document.querySelector(".edit .post-textarea").value
+                        if (bodyVal) formData1.append("body", bodyVal)
+                        // _method  
+                        formData1.append("_method", "put")
+                        // image
+                        if (imageFile) formData1.append("image", imageFile)
+                        return formData1
+                    })(), config);
+
+                    console.log("EDIT", res.data.data);
+                    showPosts(res.data.data, true);
+                    closePostModal();
+                    clearPost();
+                } catch (err) {
+                    catchError(error)
+
+                    console.log(err.response?.data || err);
+                }
+            });
+            let closeEdit = document.querySelector(".close-btn-edit")
+            if (closeEdit) {
+                closeEdit.addEventListener("click", () => {
+                    modalEdit.classList.remove("active")
+                })
+            }
+        }
+
+        // block system
+
+        // start block systym
+
+        // get usres block
+        function getBlockedusers() {
+            return JSON.parse(localStorage.getItem("Blockedusers")) || []
+        }
+        // save user block
+        function saveBlockedusers(users) {
+            localStorage.setItem("Blockedusers", JSON.stringify(users))
+        }
+        // add user i will block it 
+        function blockUser(userName, image) {
+            let blocked = getBlockedusers()
+            blocked.push({ userName, image })
+            saveBlockedusers(blocked)
+        }
+        // end  block systym
+        // start modal comment
+        // edit element of madal comment (create element) and edit modal
+        function elementModal(response, typeModal) {
+            console.log(response)
+            // openModal comments
+            let modalComment = document.querySelector(".modal-comments")
+            modalComment.classList.add("active")
+            // namre of the owner of the post will sho in header's tag
+            querySelect(response, typeModal)
+        }
+
+        function querySelect(response, typeModal) {
+            console.log(typeModal)
+            if (document.querySelector(`${typeModal} .owner-post`)) document.querySelector(`${typeModal} .owner-post`).textContent = `${response.author.name}'s Post`
+            // profile_image of the owner of the post
+            document.querySelector(`${typeModal} .avatar img `).src = response.author.profile_image
+            // لما الصورة الأصلية تفشل في التحميل
+            if (document.querySelector(`${typeModal} .avatar img `)) {
+                document.querySelector(`${typeModal} .avatar img `).onerror = function () {
+                    this.src = "./images/453178253_471506465671661_2781666950760530985_n.png";
+                }
+            }
+            // namre of the owner of the post next to avatar
+            document.querySelector(`${typeModal} .name-owner`).textContent = `${response.author.name}`
+            // title of the post 
+            if (document.querySelector(`${typeModal} .title-modal-comment`)) document.querySelector(`${typeModal} .title-modal-comment`).textContent = `${response.title || ''}`
+            // body of the post
+            if (document.querySelector(`${typeModal} .body-modal-comment`)) document.querySelector(`${typeModal} .body-modal-comment`).textContent = `${response.body || ''}`
+            // check if the user have image post
+            if (response.image && document.querySelector(`${typeModal} .img-modal-comment`)) {
+                // image of the post
+                document.querySelector(`${typeModal} .img-modal-comment`).src = `${response.image || ''}`
+
+            }
+        }
+        // show comment (UI)
+        function showComment(response, id) {
+            let commentsContainer = document.querySelector(".comments-container")
+
+            // loop to create comment 
+            if (response.comments.length > 0) {
+                // check if no comment is exist
+                if (document.querySelector(".emtpy-comment")) document.querySelector(".emtpy-comment").remove()
+                // add comments
+                for (let i = 0; i < response.comments.length; i++) {
+                    let item = response.comments[i]
+                    let comment = document.createElement("div")
+                    comment.innerHTML = `
+    <div class=" pt-3 pb-2 comment d-flex justify-content-center ">
+    <img src=${item.author.profile_image}
+    alt=""
+      onerror="this.onerror=null; this.src='./images/453178253_471506465671661_2781666950760530985_n.png';"
+    style="margin-righ    t: 10px; width: 38px; height: 38px; border-radius: 50%; margin-right: 10px;">
+    <div class="tag">
+    <div class="name-comment">${item.author.name || ""}</div>
+    <div class="body-comment">${item.body || ""}
+    </div>
+    </div>
+</div>`
+                    commentsContainer.appendChild(comment)
+                }
+            } else if (response.comments.length === 0) {
+                let div = document.createElement("div")
+                div.className = "emtpy-comment"
+                div.innerHTML = `No Commetn To Show`
+                commentsContainer.innerHTML = ``
+                commentsContainer.appendChild(div)
+            }
+            //  x btn to close module 
+            let close = document.querySelector(".close-btn-comment")
+            close.addEventListener("click", () => document.querySelector(".modal-comments").classList.remove("active"))
+            addComment(id)
+        }
+
+        function addComment(id) {
+            // add to create input to create comment
+            UiComment(id)
+            document.querySelector(".icon-send").addEventListener("click", () => {
+                checkEmptycomment(id)
+            })
+            // send commeent when i press enter 
+            const input = document.querySelector(".body-comment-owner");
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    checkEmptycomment(id)
+                }
+            });
+
+        }
+        // when i add comment in emty post delet (emtpy-comment)
+        async function checkEmptycomment(id) {
+            await getCommentRequest(id);
+
+            let emtpy = document.querySelector(".emtpy-comment")
+            if (emtpy) emtpy.innerHTML = ""
+            document.querySelector(".body-comment-owner").value = ""
+        }
+
+        function UiComment() {
+            let div = document.createElement("div")
+
+            document.querySelector(".add-comment-to-post").innerHTML = `                                       
+      <div class="add-comment">
+              <img src=${user.profile_image}
+                                                    alt=""
+                                                    onerror="this.onerror=null; this.src='./images/453178253_471506465671661_2781666950760530985_n.png';">
+                                                  <textarea class="body-comment-owner" type="text" placeholder= "Answer as ${user.name}"> </textarea>
+                                                <i class="fa-solid fa-paper-plane icon-send"></i>
+                                            </div>
+`
+            document.querySelector(".post-content").appendChild(div);
+        }
+        // get request axios to add comment
+        async function getCommentRequest(id) {
+
+            try {
+                let config = {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem("token")}`
+                    }
+                }
+                let details = {
+                    body: document.querySelector(".body-comment-owner").value,
+                }
+                let res = await axios.post(`https://tarmeezacademy.com/api/v1/posts/${id}/comments`, details, config)
+                let response = res.data.data
+                let div = document.createElement("div")
+
+                div.innerHTML = `
+    <div class=" pt-3 pb-2 comment d-flex justify-content-center ">
+    <img src=${user.profile_image}
+    alt=""
+      onerror="this.onerror=null; this.src='./images/453178253_471506465671661_2781666950760530985_n.png';"
+    style="margin-righ    t: 10px; width: 38px; height: 38px; border-radius: 50%; margin-right: 10px;">
+    <div class="tag">
+    <div class="name-comment">${user.name}</div>
+    <div class="body-comment">${response.body}
+    </div>
+    </div>
+</div>`
+                document.querySelector(".comments-container").appendChild(div)
+            } catch (error) {
+                catchError(error)
+
+                console.log(error)
+            }
+        }
+
+        // show block in my profile 
+        function showBlockList() {
+            let blockContainer = document.querySelector(".block-section")
+            let blockedUsers = getBlockedusers()
+            blockedUsers.forEach(user => {
+                console.log(user)
+                let div = document.createElement("div")
+                div.className = "pb-3  border-bottom blocked-user d-flex align-items-center gap-10 mb-3"
+                div.innerHTML = `
+                            <h4 class="flex-fill">${user.userName}</h4>
+                            <img src="${user.image}"
+                                style="width: 40px; aspect-ratio: 1;border-radius: 50% ; " alt="" onerror="this.onerror=null; this.src='./images/453178253_471506465671661_2781666950760530985_n.png';">
+            `
+                blockContainer.appendChild(div)
+            })
+        }
+        function getBlockedusers() {
+            return JSON.parse(localStorage.getItem("Blockedusers")) || []
+        }
+
+        // deltete post function  
+
+        async function DeletePost(DeleteId) {
+            try {
+
+                let config = {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem("token")}`
+                    }
+                }
+                let res = await axios.delete(`https://tarmeezacademy.com/api/v1/posts/${DeleteId}`, config)
+                console.log("Deleted post:", res.data.data);
+            } catch (error) {
+                catchError(error)
+
+                console.log(error)
+            }
+        }
+
+    </script>
+
+    <!-- script add dark light toggle   -->
+    <script>
+        const toggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const modeIcon = document.getElementById('modeIcon');
+        document.querySelector(".toggle-switch").style.backgroundColor = "wheat";
+
+        // تحميل الوضع المحفوظ
+        let isDark = false;
+
+        // save state of dark or light mode in localStorage
+        let modeState = localStorage.getItem('mode') || 'dark';
+        // chsnge color of page
+        if (modeState === 'dark') {
+            addDarkReload()
+        } else {
+            removeDarkReload()
+        }
+        toggle.addEventListener('click', () => {
+            isDark = !isDark;
+
+            if (isDark) {
+                localStorage.setItem('mode', 'dark');
+
+                body.classList.add("dark-mode");
+                addDarkReload()
+            } else {
+                modeState = 'light';
+                localStorage.setItem('mode', 'light');
+                body.classList.remove("dark-mode");
+                removeDarkReload()
+            }
+        });
+        // function to add dark mode on reload
+        function addDarkReload() {
+            modeIcon.textContent = '🌙';
+            document.querySelector(".toggle-slider").style.transform = "translateX(-30px)";
+            document.querySelector(".toggle-switch").style.backgroundColor = "darkblue";
+            body.classList.add("dark-mode");
+        }
+        // function to remove dark mode on reload
+        function removeDarkReload() {
+            document.querySelector(".toggle-slider").style.transform = "translateX(0px)";
+            document.querySelector(".toggle-switch").style.backgroundColor = "wheat";
+            modeIcon.textContent = '☀️';
+            body.classList.remove("dark-mode");
+        }
+        // log out function
+        let logout = document.querySelector(".NAV6")
+        logout.addEventListener("click", () => {
+            localStorage.removeItem("token")
+            window.location.href = "./signup_login.html"
+        })
+        // function to catch error
+        function catchError(error) {
+            if (error.code === 'ECONNABORTED') {
+                // 🕐 بطء الإنترنت (timeout)
+                Swal.fire({
+                    title: "Connection Timeout",
+                    text: `${error.message || 'The request took too long - please try again later.'}`,
+                    icon: "warning"
+                });
+            }
+            else if (!error.response) {
+                // 🔴 الإنترنت مفصول أو السيرفر مش متاح
+                Swal.fire({
+                    title: "No Internet Connection",
+                    text: `${error.message || 'Please check your internet connection and try again.'}`,
+                    icon: "warning"
+                });
+            }
+            else {
+                // ⚫ خطأ فعلي من السيرفر (400, 404, 500...)
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: `${error.response.data.message || 'An error occurred while deleting the post.'}`,
+                });
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
