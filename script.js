@@ -1078,12 +1078,7 @@
                   }
             });
 
-let closeEdit = document.querySelector(".close-btn-edit")
-if (closeEdit) {
-    closeEdit.addEventListener("click", () =>
-         { modalEdit.classList.remove("active")
-         })
-        }
+
         
         }
         // deltete post function  
@@ -1107,7 +1102,7 @@ if (closeEdit) {
         let logout = document.querySelector(".NAV6") 
         logout.addEventListener("click", () => {
             localStorage.removeItem("token")
-            window.location.href = "./signup_login.html"
+            window.location.href = "./index.html"
         })
         // function to catch error
         function catchError(error) {

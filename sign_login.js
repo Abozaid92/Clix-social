@@ -132,7 +132,7 @@ Swal.fire({
         // movement function
         function move(token) {
             localStorage.setItem("token", token)
-               window.location.href = "./index.html";
+               window.location.href = "./home.html";
         }
 
         // move to the post page 

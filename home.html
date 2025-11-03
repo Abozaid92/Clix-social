@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clix</title>
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Animate.css CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!--  stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+    <!--  start favicon  -->
+    <!-- Standard favicon -->
+    <link rel="icon" href="./images/favicon.ico" />
+
+    <!-- PNG favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+    <!-- Android / Chrome icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./images/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./images/android-chrome-512x512.png" />
+
+    <!-- Apple iOS icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png" />
+
+    <!-- SVG icon (modern browsers) -->
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
+
+    <!-- Safari pinned tab (macOS) -->
+    <link rel="mask-icon" href="./images/safari-pinned-tab.svg" color="#0a84ff" />
+
+    <!-- Web manifest (for Android PWA) -->
+    <link rel="manifest" href="./images/site.webmanifest" />
+
+    <!-- Windows & general theme colors -->
+    <meta name="msapplication-TileColor" content="#0a84ff" />
+    <meta name="theme-color" content="#0a84ff" />
+
+    <!--  end favicon  -->
+</head>
+
+<body>
+    <!-- start nav bar  -->
+    <nav style="background-color: transparent !important;" class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+
+            <div style="display: block !important;" class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100 justify-content-center">
+
+                    <div class="w-100 d-flex col-10 justify-content-between All_li">
+                        <a class="navbar-brand" href="#"><img src="./images/clixLogo.png" style="padding-top: 25px;"
+                                alt=""></a>
+
+                        <li class="nav-item NAV1">
+                            <a class="nav-link " aria-current="page" href="#"> <i
+                                    class="fa-solid fa-house fs-2"></i></a>
+                        </li>
+                        <li class="nav-item NAV2">
+                            <a class="nav-link" href="#"><i class="fa-solid fa-user fs-2"></i></a>
+                        </li>
+                        <li class="nav-item NAV3 user_info">
+                            <nav class="navbar">
+                                <div class="toggle-container">
+                                    <div class="toggle-switch" id="darkModeToggle">
+                                        <div class="toggle-slider">
+                                            <span id="modeIcon">☀️</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+
+                        </li>
+                        <li class="nav-item NAV4" title="users-list">
+                            <a class="nav-link" href="#"><i class="fa-solid fa-users"></i></a>
+                        </li>
+                        <li class="nav-item NAV5" title="users-list">
+                            <img src="" alt="" style="padding: 10px;  width: 70px; aspect-ratio: 1;
+                            border-radius: 50%;">
+
+                            <h6></h6>
+                        </li>
+                        <li class="nav-item NAV6 " title="log-out">
+                            <a title="log-out" class="nav-link" href="#" title="users-list"><i title="log-out"
+                                    class="fa-solid fa-door-open"></i></a>
+                        </li>
+
+                    </div>
+            </div>
+            </ul>
+
+        </div>
+        </div>
+    </nav>
+    <!-- end nav bar  -->
+    <!-- start content -->
+    <div class="content">
+        <div class="container mt-4">
+            <div class="row ">
+                <!-- العمود 1 كامل -->
+
+                <!-- العمود 2 مقسوم صفين -->
+                <div class="col-9 posts">
+                    <div class="row ">
+                        <div class="col-12  p-4 mb-2 create-post" style="z-index: 1212;">
+                            <div class="main-container">
+                                <!-- منطقة تحفيز إنشاء المنشور -->
+                                <div class="create-post-trigger">
+                                    <div class="trigger-content">
+                                        <div class="avatar"><img src="" alt=""
+                                                style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                                        </div>
+                                        <button class="trigger-input">
+                                        </button>
+                                    </div>
+                                    <div class="trigger-actions">
+
+                                        <button class="trigger-btn">
+                                            <span style="color: #45bd62; font-size: 24px;">🖼️</span>
+                                            picture
+                                        </button>
+                                        <button class="trigger-btn trigger-feeling">
+                                            <span style="color: #f7b928; font-size: 24px;">😊</span>
+                                            feeling
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- قائمة المنشورات -->
+                                <div class="posts-list" id="postsList"></div>
+                            </div>
+
+                            <!-- نافذة إنشاء المنشور -->
+                            <div class="modal-overlay" id="postModal">
+                                <div class="modal-container">
+                                    <div class="header">
+                                        <h2>create post</h2>
+                                        <button class="close-btn">×</button>
+                                    </div>
+
+                                    <div class="user-info">
+                                        <div class="avatar"><img src="" alt=""
+                                                style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                                        </div>
+                                        <div class="user-details">
+                                            <h3 class="name-owner p-2">أحمد محمد</h3>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="post-content">
+                                        <textarea class="post-textarea" id="postText"></textarea>
+                                        <div id="feelingDisplay"></div>
+                                    </div>
+
+                                    <div class="media-preview" id="mediaPreview">
+                                        <div class="image-grid" id="imageGrid"></div>
+                                    </div>
+
+                                    <div class="add-to-post">
+                                        <span>Add To Your Post</span>
+                                        <div class="media-buttons">
+                                            <button class="media-btn" title="picture" id="addMediaBtn">
+                                                🖼️
+                                            </button>
+                                            <button class="media-btn" title="feeling\activity"
+                                                id="addFeelingBtn">😊</button>
+                                        </div>
+                                    </div>
+
+                                    <input type="file" id="imageInput" accept="image/*" multiple>
+
+                                    <button class="post-btn" id="postButton" disabled> post</button>
+                                </div>
+                            </div>
+
+                            <!-- نافذة اختيار الشعور -->
+                            <div class="feeling-modal" id="feelingModal">
+                                <div class="feeling-content">
+                                    <div class="feeling-header">
+                                        <button class="back-btn">←</button>
+                                        <h3>كيف تشعر؟</h3>
+                                    </div>
+
+                                    <div class="feeling-search">
+                                        <input type="text" placeholder="ابحث عن شعور..." id="feelingSearch">
+                                    </div>
+
+                                    <div class="feeling-list" id="feelingList"></div>
+                                </div>
+                            </div>
+                            <!--  start comment modal -->
+                            <!-- window to open and create modal comment -->
+                            <!-- Edit Modal -->
+                            <div class="modal-overlay-edit edit" id="postModal">
+                                <div class="modal-container">
+                                    <div class="header">
+                                        <h2>Edit post</h2>
+                                        <button class="close-btn close-btn-edit">×</button>
+                                    </div>
+
+                                    <div class="user-info">
+                                        <div class="avatar"><img src="" alt=""
+                                                style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                                        </div>
+                                        <div class="user-details">
+                                            <h3 class="name-owner p-2"> <span></span>أحمد محمد</h3>
+                                        </div>
+                                    </div>
+
+                                    <div class="post-content">
+                                        <textarea class="post-textarea post-textarea-edit" id="postText"></textarea>
+                                        <div id="feelingDisplay"></div>
+                                    </div>
+
+                                    <div class="media-preview" id="mediaPreview">
+                                        <div class="image-grid" id="imageGrid"></div>
+                                    </div>
+
+                                    <div class="add-to-post">
+                                        <span>Add To Your Post</span>
+                                        <div class="media-buttons">
+                                            <button class="media-btn" title="picture" id="addMediaBtn">
+                                                🖼️
+                                            </button>
+                                            <button class="media-btn" title="feeling\activity"
+                                                id="addFeelingBtn">😊</button>
+                                        </div>
+                                    </div>
+
+                                    <input type="file" id="imageInput" accept="image/*" multiple>
+
+                                    <button class="post-btn post-btn-edit" id="postButton" disabled> post</button>
+                                </div>
+                            </div>
+
+                            <div class="modal-overlay modal-comments " id="postModal">
+                                <div class="modal-container">
+                                    <div class="header">
+                                        <h2 class="text-center col-11 owner-post"></h2>
+                                        <button class="close-btn close-btn-comment">×</button>
+                                    </div>
+
+                                    <div class="user-info">
+                                        <div class="avatar"><img src="" alt=""
+                                                style="width: 50px ; height: 50px; margin-left: 10px; border-radius: 50%;">
+                                        </div>
+                                        <div class="user-details">
+                                            <h3 class="name-owner p-2"></h3>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="post-content">
+                                        <h4 class="title-modal-comment"></h4>
+                                        <h3 class="body-modal-comment"></h3>
+                                        <img src="" class=" img-modal-comment " alt="">
+                                        <!-- <textarea class="post-textarea" id="postText"></textarea> -->
+                                        <div class="comments-container">
+
+                                        </div>
+                                        <div class="add-comment-to-post"
+                                            style="position: sticky; bottom: 0; background: white; padding: 10px; border-top: 1px solid #ddd; z-index: 10;">
+
+                                        </div>
+
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                            <!--  end comment modal -->
+                        </div>
+                        <div class="col-12   post">
+                            <div class="cards">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- العمود 3 كامل -->
+                <div class="col-3  p-4 col-user " style="padding: 10px !important;     box-shadow: -1px 0px 5px #ccc;
+    z-index: 0;">
+                    <h1 class="h1">The Latest Users</h1>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    </div>
+
+    <!-- end content -->
+    <!-- bootstrap -->
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- wow.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script>
+        new WOW().init();
+    </script>
+    <!-- axios.js -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- swal.js -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- script -->
+    <script src="script.js" type="module">  </script>
+    <!-- script add dark light toggle   -->
+    <script>
+        const toggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const modeIcon = document.getElementById('modeIcon');
+        document.querySelector(".toggle-switch").style.backgroundColor = "wheat";
+
+        // تحميل الوضع المحفوظ
+        let isDark = false;
+
+        // save state of dark or light mode in localStorage
+        let modeState = localStorage.getItem('mode') || 'dark';
+        // chsnge color of page
+        if (modeState === 'dark') {
+            addDarkReload()
+        } else {
+            removeDarkReload()
+        }
+        toggle.addEventListener('click', () => {
+            isDark = !isDark;
+
+            if (isDark) {
+                localStorage.setItem('mode', 'dark');
+
+                body.classList.add("dark-mode");
+                addDarkReload()
+            } else {
+                modeState = 'light';
+                localStorage.setItem('mode', 'light');
+                body.classList.remove("dark-mode");
+                removeDarkReload()
+            }
+        });
+        // function to add dark mode on reload
+        function addDarkReload() {
+            modeIcon.textContent = '🌙';
+            document.querySelector(".toggle-slider").style.transform = "translateX(-30px)";
+            document.querySelector(".toggle-switch").style.backgroundColor = "darkblue";
+            body.classList.add("dark-mode");
+        }
+        // function to remove dark mode on reload
+        function removeDarkReload() {
+            document.querySelector(".toggle-slider").style.transform = "translateX(0px)";
+            document.querySelector(".toggle-switch").style.backgroundColor = "wheat";
+            modeIcon.textContent = '☀️';
+            body.classList.remove("dark-mode");
+        }
+
+    </script>
+</body>
+
+</html>
